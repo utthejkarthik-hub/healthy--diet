@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Healthy Diet — Home</title>
+  <style>
+    :root{
+      --primary:#2d9cdb;
+      --bg:#f7fbfc;
+      --card:#ffffff;
+      --muted:#666;
+      --accent:#26a65b;
+    }
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#222;}
+    /* Top bar */
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:linear-gradient(90deg,var(--primary),#4aa7e6);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1rem}
+    .brand img{width:36px;height:36px;border-radius:6px;object-fit:cover;border:2px solid rgba(255,255,255,.2)}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .user-mini{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px}
+    .user-mini img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.12)}
+    /* Main layout */
+    .container{max-width:1000px;margin:26px auto;padding:0 16px;display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(40,60,80,0.06)}
+    h2{margin:0 0 10px 0;font-size:1.1rem}
+    p.muted{color:var(--muted);margin:8px 0 0 0}
+    /* Profile card */
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding-top:6px}
+    .profile img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #f0f4f6}
+    .profile .name{font-weight:700;font-size:1.05rem}
+    .profile .meta{color:var(--muted);font-size:.95rem}
+    .btn{display:inline-block;border:0;padding:8px 12px;border-radius:8px;background:var(--primary);color:#fff;cursor:pointer;font-weight:600}
+    .btn.secondary{background:#eef6fb;color:var(--primary);border:1px solid rgba(45,156,219,.12)}
+    /* progress */
+    .progress-wrap{width:100%}
+    .progress-label{display:flex;justify-content:space-between;font-size:.95rem;color:var(--muted);margin-bottom:6px}
+    .progress{height:18px;background:#e6f3fb;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#59c77a);width:0%;}
+    /* small details */
+    .field{display:flex;flex-direction:column;margin-bottom:8px}
+    input[type="text"],input[type="number"],input[type="range"]{padding:8px;border:1px solid #e6e9ee;border-radius:8px;font-size:.95rem}
+    label{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+    /* modal-like form */
+    .overlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(16,24,32,0.45);z-index:60}
+    .overlay.active{display:flex}
+    .panel{width:420px;background:var(--card);padding:16px;border-radius:12px;box-shadow:0 20px 60px rgba(10,20,30,.35)}
+    .panel .row{display:flex;gap:10px}
+    .panel .row > *{flex:1}
+    footer{max-width:1000px;margin:20px auto 60px auto;padding:0 16px;color:var(--muted);font-size:.9rem}
+    @media (max-width:920px){.container{grid-template-columns:1fr;}.nav-right .text-only{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="logo" onerror="this.style.display='none'"/>
+      <span>Healthy Diet</span>
+    </div>
+    <div class="nav-right">
+      <nav style="color:#fff;font-weight:600;">
+        <a href="index.html" style="color:inherit;text-decoration:none;margin-right:12px">Home</a>
+        <a href="body-energy.html" style="color:inherit;text-decoration:none;margin-right:12px">Body Energy</a>
+        <a href="health-blood.html" style="color:inherit;text-decoration:none">Blood Health</a>
+      </nav>
+      <div class="user-mini" id="navUser">
+        <img id="navAvatar" src="" alt="avatar" />
+        <div class="text-only" style="font-size:.95rem">Hi, <span id="navUserName">Guest</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Welcome</h2>
+      <p class="muted">This is your health dashboard. Use the profile on the right to enter your details. The progress bar reflects a sample daily goal (you can change it below).</p>
+
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <div class="card" style="padding:12px">
+          <strong>Quick tip</strong>
+          <p class="muted">Drink water regularly and keep your meals balanced across food groups.</p>
+        </div>
+        <div class="card" style="padding:12px">
+          <strong>Nutrition</strong>
+          <p class="muted">Choose whole grains, lean proteins, and a variety of vegetables and fruits.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card profile-card">
+        <div class="profile">
+          <img id="profileAvatar" src="" alt="profile avatar"/>
+          <div class="name" id="profileName">Guest</div>
+          <div class="meta" id="profileMeta">Age — — · Height — · Weight —</div>
+          <div style="width:100%;margin-top:6px;">
+            <div class="progress-wrap">
+              <div class="progress-label"><span>Daily goal</span><span id="progressPercent">0%</span></div>
+              <div class="progress"><i id="progressBar"></i></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;width:100%;">
+            <button class="btn" id="editProfileBtn">Edit Profile</button>
+            <button class="btn secondary" id="resetBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>Profile details</h2>
+        <p class="muted" id="profileNote">No details yet. Click Edit Profile to set your name, age, height, weight and a progress percent.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- overlay edit form -->
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <h3 style="margin-top:0">Edit profile</h3>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+        <input type="text" id="inputAvatar" placeholder="Avatar image URL (optional)" />
+        <input type="text" id="inputName" placeholder="Full name" />
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <div class="field"><label>Age</label><input type="number" id="inputAge" min="1" /></div>
+        <div class="field"><label>Height (cm)</label><input type="number" id="inputHeight" min="1" /></div>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <div class="field"><label>Weight (kg)</label><input type="number" id="inputWeight" min="1" /></div>
+        <div class="field"><label>Progress (%)</label><input type="number" id="inputProgress" min="0" max="100" /></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn secondary" id="cancelBtn">Cancel</button>
+        <button class="btn" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Built with simple HTML/CSS/JS. Your data is saved locally (in your browser) and never leaves your device.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
